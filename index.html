@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d6b56">
-<meta name="description" content="خطة يومية لحفظ أشهر سور وآيات القرآن الكريم بترتيب المصحف: ٦٧ يومًا، مع رقم الصفحة ولينك للقراءة والاستماع، وعلامة لكل يوم تحفظه.">
-<meta property="og:title" content="خطة حفظ القرآن — ٦٧ يوم">
+<meta name="description" content="خطة يومية لحفظ أشهر سور وآيات القرآن الكريم بترتيب المصحف: ٦٠ يومًا (٥٤ يوم حفظ و٦ أيام اختبار)، مع رقم الصفحة ولينك للقراءة والاستماع، وعلامة لكل يوم تحفظه.">
+<meta property="og:title" content="خطة حفظ القرآن — ٦٠ يوم">
 <meta property="og:description" content="احفظ أشهر السور والآيات يومًا بيوم بترتيب المصحف، وتابع تقدمك.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d6b56'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='serif'%3E%D8%AD%3C/text%3E%3C/svg%3E">
@@ -16,6 +16,12 @@
    لو سبتهم فاضيين، الموقع يشتغل عادي من غير عدّاد ولا إعلانات. */
 const GA_ID = "";
 const ADSENSE_CLIENT = "";
+/* روابط التذكير اليومي: حط لينك قناة الواتساب أو التليجرام أو صفحة الفيس أو فورم الإيميل.
+   أي لينك تسيبه فاضي الزرار بتاعه مش هيظهر. */
+const WHATSAPP_URL = "";
+const TELEGRAM_URL = "";
+const FACEBOOK_URL = "";
+const EMAIL_URL = "";
 /* ==================================================== */
 if (GA_ID) {
   const g = document.createElement("script"); g.async = true;
@@ -28,8 +34,8 @@ if (ADSENSE_CLIENT) {
   a.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADSENSE_CLIENT; document.head.appendChild(a);
 }
 </script>
-<title>خطة حفظ القرآن — ٦٧ يوم بترتيب المصحف</title>
-<meta name="claude:search" content="A mobile-friendly Quran memorization tracker in Arabic listing 67 daily portions in mushaf order, each with surah, verse range, page number and links to read and listen. Tick each day as memorized and filter by done or remaining, with a progress bar. Like a hifz checklist or daily wird planner.">
+<title>خطة حفظ القرآن — ٦٠ يوم بترتيب المصحف</title>
+<meta name="claude:search" content="A mobile-friendly Quran memorization tracker in Arabic listing 60 daily portions in mushaf order, each with surah, verse range, page number and links to read and listen. Tick each day as memorized and filter by done or remaining, with a progress bar. Like a hifz checklist or daily wird planner.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
@@ -37,16 +43,16 @@ if (ADSENSE_CLIENT) {
 /* Layout: single narrow column, sticky progress + filter bar, one card per day */
 :root{
   --bg:#eef3f1; --card:#ffffff; --ink:#14302a; --muted:#5d746e; --line:#d6e2de;
-  --accent:#1d6b56; --accent-soft:#dcefe8; --gold:#b8892b; --done-bg:#e3f2ea; --done-ink:#1f6a47;
+  --accent:#1d6b56; --accent-soft:#dcefe8; --gold:#b8892b; --done-bg:#e3f2ea; --done-ink:#1f6a47; --test-bg:#fbf3e2;
   --display:"Amiri","Traditional Arabic",serif;
   --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f1917; --card:#16241f; --ink:#e4efeb; --muted:#93aaa3; --line:#26392f;
-  --accent:#5cc3a0; --accent-soft:#1c3a31; --gold:#d9ad55; --done-bg:#173327; --done-ink:#8fe0b9; color-scheme:dark}}
+  --accent:#5cc3a0; --accent-soft:#1c3a31; --gold:#d9ad55; --done-bg:#173327; --done-ink:#8fe0b9; --test-bg:#2a2414; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1917; --card:#16241f; --ink:#e4efeb; --muted:#93aaa3; --line:#26392f;
-  --accent:#5cc3a0; --accent-soft:#1c3a31; --gold:#d9ad55; --done-bg:#173327; --done-ink:#8fe0b9; color-scheme:dark}
+  --accent:#5cc3a0; --accent-soft:#1c3a31; --gold:#d9ad55; --done-bg:#173327; --done-ink:#8fe0b9; --test-bg:#2a2414; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
@@ -71,6 +77,10 @@ h1{font-family:var(--display);font-weight:700;font-size:30px;margin:0;line-heigh
 .list{display:grid;gap:10px;margin-top:14px}
 .sec-h{font-family:var(--display);font-size:20px;color:var(--accent);margin:12px 2px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;transition:background .2s}
+.card.test{background:var(--test-bg);border:1.5px dashed var(--gold)}
+.final{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px;font-size:13px}
+.final a{color:var(--accent);font-weight:600;text-decoration:none}
+.card.test .sur{color:var(--gold)}
 .card.done{background:var(--done-bg);border-color:transparent}
 .num{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--gold);font-variant-numeric:tabular-nums}
 .card.done .num{border-color:var(--done-ink);color:var(--done-ink)}
@@ -82,8 +92,19 @@ h1{font-family:var(--display);font-weight:700;font-size:30px;margin:0;line-heigh
 .links a{font-size:13px;font-weight:600;text-decoration:none;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:99px}
 .tick{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;color:transparent;font-size:22px;font-weight:700}
 .tick[aria-pressed="true"]{background:var(--done-ink);border-color:var(--done-ink);color:var(--card)}
+.dua{margin-top:28px;padding:18px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}
+.dua h2{font-family:var(--display);color:var(--gold);font-size:22px;margin:0 0 6px}
+.dua p{margin:0 0 8px;font-family:var(--display);font-size:18px;line-height:1.9}
+.dua .ayah{color:var(--accent);margin:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;max-width:min(92vw,460px);width:max-content;background:var(--accent);color:var(--card);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;text-align:center;box-shadow:0 8px 24px rgb(0 0 0 / .18);animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 .empty{text-align:center;color:var(--muted);padding:40px 0}
 .ad{margin-top:14px;min-height:90px;text-align:center}
+.follow{margin-top:28px;padding:18px 16px;border-radius:14px;background:var(--accent-soft);text-align:center}
+.follow h2{font-family:var(--display);font-size:22px;margin:0 0 4px;color:var(--accent)}
+.follow p{margin:0 0 12px;font-size:14px}
+.follow-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.follow-btns a{font-weight:700;font-size:14px;text-decoration:none;color:#fff;padding:10px 16px;border-radius:99px}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
 .foot a{color:var(--accent)}
 .status{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
@@ -95,12 +116,12 @@ h1{font-family:var(--display);font-weight:700;font-size:30px;margin:0;line-heigh
 <div class="wrap" dir="rtl" lang="ar">
   <header class="top">
     <h1>خطة حفظ القرآن</h1>
-    <p class="sub">٦٧ يوم بترتيب المصحف · أرقام الصفحات حسب مصحف المدينة</p>
+    <p class="sub">٦٠ يوم بترتيب المصحف · كل يوم عاشر اختبار على اللي فات · أرقام الصفحات حسب مصحف المدينة</p>
   </header>
 
   <div class="bar">
     <div class="prog">
-      <div class="prog-row"><strong id="pct">0٪</strong><span id="count">0 من 67 يوم</span></div>
+      <div class="prog-row"><strong id="pct">0٪</strong><span id="count">0 من 60 يوم</span></div>
       <div class="track"><div class="fill" id="fill"></div></div>
     </div>
     <div class="seg" role="group" aria-label="فلتر الحفظ">
@@ -114,18 +135,29 @@ h1{font-family:var(--display);font-weight:700;font-size:30px;margin:0;line-heigh
   <div class="ad" hidden></div>
   <div class="list" id="list"></div>
   <div class="ad" hidden></div>
+  <section class="follow" id="follow" hidden>
+    <h2>عايز تذكير كل يوم؟</h2>
+    <p>اشترك وهيوصلك ورد اليوم كل يوم عشان متفوّتش.</p>
+    <div class="follow-btns" id="follow-btns"></div>
+  </section>
+  <section class="dua" aria-label="دعاء">
+    <h2>دعاء</h2>
+    <p>اللهم ارحمني بالقرآن، واجعله لي إمامًا ونورًا وهدًى ورحمة. اللهم ذكّرني منه ما نسيت، وعلّمني منه ما جهلت، وارزقني تلاوته آناء الليل وأطراف النهار على الوجه الذي يرضيك عني. اللهم اجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذهاب همّي.</p>
+    <p class="ayah">﴿رَبِّ زِدْنِي عِلْمًا﴾ · ﴿رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ﴾</p>
+  </section>
   <p class="status" id="status">تقدمك محفوظ على جهازك</p>
   <footer class="foot">القراءة والاستماع من <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a> · <a href="privacy.html">سياسة الخصوصية</a></footer>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const DAYS = [{"n": 1, "sec": "البقرة", "sur": "البقرة", "rng": "الآيات 1 – 5", "pg": "2", "note": "بداية سورة البقرة", "read": "https://quran.com/2/1-5", "page": "https://quran.com/page/2", "p1": 2}, {"n": 2, "sec": "البقرة", "sur": "البقرة", "rng": "الآيات 6 – 16", "pg": "3", "note": "الصفحة الثانية من البقرة", "read": "https://quran.com/2/6-16", "page": "https://quran.com/page/3", "p1": 3}, {"n": 3, "sec": "البقرة", "sur": "البقرة", "rng": "الآيات 67 – 74", "pg": "11 – 12", "note": "قصة سيدنا موسى والبقرة", "read": "https://quran.com/2/67-74", "page": "https://quran.com/page/11", "p1": 11}, {"n": 4, "sec": "البقرة", "sur": "البقرة", "rng": "الآيات 255 – 257", "pg": "42 – 43", "note": "آية الكرسي والآيتين بعدها", "read": "https://quran.com/2/255-257", "page": "https://quran.com/page/42", "p1": 42}, {"n": 5, "sec": "البقرة", "sur": "البقرة", "rng": "الآيات 284 – 286", "pg": "49", "note": "خواتيم البقرة (آمن الرسول)", "read": "https://quran.com/2/284-286", "page": "https://quran.com/page/49", "p1": 49}, {"n": 6, "sec": "آل عمران", "sur": "آل عمران", "rng": "الآيات 1 – 9", "pg": "50", "note": "بداية آل عمران", "read": "https://quran.com/3/1-9", "page": "https://quran.com/page/50", "p1": 50}, {"n": 7, "sec": "آل عمران", "sur": "آل عمران", "rng": "الآيات 190 – 194", "pg": "75", "note": "إن في خلق السماوات والأرض", "read": "https://quran.com/3/190-194", "page": "https://quran.com/page/75", "p1": 75}, {"n": 8, "sec": "آل عمران", "sur": "آل عمران", "rng": "الآيات 195 – 200", "pg": "76", "note": "ختام آل عمران", "read": "https://quran.com/3/195-200", "page": "https://quran.com/page/76", "p1": 76}, {"n": 9, "sec": "النساء", "sur": "النساء", "rng": "الآيات 1 – 6", "pg": "77", "note": "بداية النساء (اتقوا ربكم الذي خلقكم من نفس واحدة)", "read": "https://quran.com/4/1-6", "page": "https://quran.com/page/77", "p1": 77}, {"n": 10, "sec": "النساء", "sur": "النساء", "rng": "الآيات 58 – 59", "pg": "87", "note": "إن الله يأمركم أن تؤدوا الأمانات إلى أهلها", "read": "https://quran.com/4/58-59", "page": "https://quran.com/page/87", "p1": 87}, {"n": 11, "sec": "النساء", "sur": "النساء", "rng": "الآيات 135 – 136", "pg": "100", "note": "كونوا قوامين بالقسط", "read": "https://quran.com/4/135-136", "page": "https://quran.com/page/100", "p1": 100}, {"n": 12, "sec": "يوسف", "sur": "يوسف", "rng": "الآيات 1 – 6", "pg": "235 – 236", "note": "بداية يوسف ورؤياه", "read": "https://quran.com/12/1-6", "page": "https://quran.com/page/235", "p1": 235}, {"n": 13, "sec": "يوسف", "sur": "يوسف", "rng": "الآيات 23 – 29", "pg": "238", "note": "يوسف وامرأة العزيز", "read": "https://quran.com/12/23-29", "page": "https://quran.com/page/238", "p1": 238}, {"n": 14, "sec": "يوسف", "sur": "يوسف", "rng": "الآيات 86 – 92", "pg": "245 – 246", "note": "إنما أشكو بثي وحزني إلى الله", "read": "https://quran.com/12/86-92", "page": "https://quran.com/page/245", "p1": 245}, {"n": 15, "sec": "يوسف", "sur": "يوسف", "rng": "الآيات 100 – 111", "pg": "247 – 248", "note": "تأويل الرؤيا وختام السورة", "read": "https://quran.com/12/100-111", "page": "https://quran.com/page/247", "p1": 247}, {"n": 16, "sec": "النحل", "sur": "النحل", "rng": "الآيات 125 – 128", "pg": "281", "note": "ختام النحل (ادع إلى سبيل ربك)", "read": "https://quran.com/16/125-128", "page": "https://quran.com/page/281", "p1": 281}, {"n": 17, "sec": "الإسراء", "sur": "الإسراء", "rng": "الآيات 1 – 17", "pg": "282 – 283", "note": "صفحتين — بداية الإسراء", "read": "https://quran.com/17/1-17", "page": "https://quran.com/page/282", "p1": 282}, {"n": 18, "sec": "الإسراء", "sur": "الإسراء", "rng": "الآيات 18 – 38", "pg": "284 – 285", "note": "صفحتين — وقضى ربك ألا تعبدوا إلا إياه", "read": "https://quran.com/17/18-38", "page": "https://quran.com/page/284", "p1": 284}, {"n": 19, "sec": "الإسراء", "sur": "الإسراء", "rng": "الآيات 39 – 58", "pg": "286 – 287", "note": "صفحتين", "read": "https://quran.com/17/39-58", "page": "https://quran.com/page/286", "p1": 286}, {"n": 20, "sec": "الإسراء", "sur": "الإسراء", "rng": "الآيات 59 – 75", "pg": "288 – 289", "note": "صفحتين", "read": "https://quran.com/17/59-75", "page": "https://quran.com/page/288", "p1": 288}, {"n": 21, "sec": "الإسراء", "sur": "الإسراء", "rng": "الآيات 76 – 96", "pg": "290 – 291", "note": "صفحتين — وقل جاء الحق", "read": "https://quran.com/17/76-96", "page": "https://quran.com/page/290", "p1": 290}, {"n": 22, "sec": "الإسراء", "sur": "الإسراء", "rng": "الآيات 97 – 111", "pg": "292 – 293", "note": "صفحتين — ختام السورة", "read": "https://quran.com/17/97-111", "page": "https://quran.com/page/292", "p1": 292}, {"n": 23, "sec": "الكهف", "sur": "الكهف", "rng": "الآيات 1 – 20", "pg": "293 – 295", "note": "3 صفحات — أصحاب الكهف", "read": "https://quran.com/18/1-20", "page": "https://quran.com/page/293", "p1": 293}, {"n": 24, "sec": "الكهف", "sur": "الكهف", "rng": "الآيات 21 – 45", "pg": "296 – 298", "note": "3 صفحات — صاحب الجنتين", "read": "https://quran.com/18/21-45", "page": "https://quran.com/page/296", "p1": 296}, {"n": 25, "sec": "الكهف", "sur": "الكهف", "rng": "الآيات 46 – 74", "pg": "299 – 301", "note": "3 صفحات — موسى والخضر", "read": "https://quran.com/18/46-74", "page": "https://quran.com/page/299", "p1": 299}, {"n": 26, "sec": "الكهف", "sur": "الكهف", "rng": "الآيات 75 – 110", "pg": "302 – 304", "note": "3 صفحات — ذو القرنين وختام السورة", "read": "https://quran.com/18/75-110", "page": "https://quran.com/page/302", "p1": 302}, {"n": 27, "sec": "مريم", "sur": "مريم", "rng": "الآيات 1 – 25", "pg": "305 – 306", "note": "صفحتين — زكريا ومريم", "read": "https://quran.com/19/1-25", "page": "https://quran.com/page/305", "p1": 305}, {"n": 28, "sec": "مريم", "sur": "مريم", "rng": "الآيات 26 – 51", "pg": "307 – 308", "note": "صفحتين", "read": "https://quran.com/19/26-51", "page": "https://quran.com/page/307", "p1": 307}, {"n": 29, "sec": "مريم", "sur": "مريم", "rng": "الآيات 52 – 76", "pg": "309 – 310", "note": "صفحتين", "read": "https://quran.com/19/52-76", "page": "https://quran.com/page/309", "p1": 309}, {"n": 30, "sec": "مريم", "sur": "مريم", "rng": "الآيات 77 – 98", "pg": "311 – 312", "note": "صفحتين — ختام السورة", "read": "https://quran.com/19/77-98", "page": "https://quran.com/page/311", "p1": 311}, {"n": 31, "sec": "طه", "sur": "طه", "rng": "الآيات 1 – 14", "pg": "312 – 313", "note": "بداية طه — موسى عند النار", "read": "https://quran.com/20/1-14", "page": "https://quran.com/page/312", "p1": 312}, {"n": 32, "sec": "طه", "sur": "طه", "rng": "الآيات 25 – 36", "pg": "313", "note": "رب اشرح لي صدري", "read": "https://quran.com/20/25-36", "page": "https://quran.com/page/313", "p1": 313}, {"n": 33, "sec": "طه", "sur": "طه", "rng": "الآيات 114 – 124", "pg": "320", "note": "وقل رب زدني علما", "read": "https://quran.com/20/114-124", "page": "https://quran.com/page/320", "p1": 320}, {"n": 34, "sec": "المؤمنون", "sur": "المؤمنون", "rng": "الآيات 1 – 11", "pg": "342", "note": "قد أفلح المؤمنون", "read": "https://quran.com/23/1-11", "page": "https://quran.com/page/342", "p1": 342}, {"n": 35, "sec": "لقمان", "sur": "لقمان", "rng": "الآيات 12 – 19", "pg": "412", "note": "وصايا لقمان لابنه", "read": "https://quran.com/31/12-19", "page": "https://quran.com/page/412", "p1": 412}, {"n": 36, "sec": "يس", "sur": "يس", "rng": "الآيات 1 – 40", "pg": "440 – 442", "note": "3 صفحات", "read": "https://quran.com/36/1-40", "page": "https://quran.com/page/440", "p1": 440}, {"n": 37, "sec": "يس", "sur": "يس", "rng": "الآيات 41 – 83", "pg": "443 – 445", "note": "3 صفحات — ختام السورة", "read": "https://quran.com/36/41-83", "page": "https://quran.com/page/443", "p1": 443}, {"n": 38, "sec": "الرحمن", "sur": "الرحمن", "rng": "الآيات 1 – 49", "pg": "531 – 532", "note": "صفحتين", "read": "https://quran.com/55/1-49", "page": "https://quran.com/page/531", "p1": 531}, {"n": 39, "sec": "الرحمن", "sur": "الرحمن", "rng": "الآيات 50 – 78", "pg": "533 – 534", "note": "صفحتين — ختام السورة", "read": "https://quran.com/55/50-78", "page": "https://quran.com/page/533", "p1": 533}, {"n": 40, "sec": "الواقعة", "sur": "الواقعة", "rng": "الآيات 1 – 50", "pg": "534 – 535", "note": "صفحتين", "read": "https://quran.com/56/1-50", "page": "https://quran.com/page/534", "p1": 534}, {"n": 41, "sec": "الواقعة", "sur": "الواقعة", "rng": "الآيات 51 – 96", "pg": "536 – 537", "note": "صفحتين — ختام السورة", "read": "https://quran.com/56/51-96", "page": "https://quran.com/page/536", "p1": 536}, {"n": 42, "sec": "الحشر", "sur": "الحشر", "rng": "الآيات 21 – 24", "pg": "548", "note": "ختام الحشر (هو الله الذي لا إله إلا هو)", "read": "https://quran.com/59/21-24", "page": "https://quran.com/page/548", "p1": 548}, {"n": 43, "sec": "الملك", "sur": "الملك", "rng": "الآيات 1 – 12", "pg": "562", "note": "تبارك", "read": "https://quran.com/67/1-12", "page": "https://quran.com/page/562", "p1": 562}, {"n": 44, "sec": "الملك", "sur": "الملك", "rng": "الآيات 13 – 30", "pg": "563 – 564", "note": "ختام الملك", "read": "https://quran.com/67/13-30", "page": "https://quran.com/page/563", "p1": 563}, {"n": 45, "sec": "الجن", "sur": "الجن", "rng": "الآيات 1 – 13", "pg": "572", "note": "بداية سورة الجن", "read": "https://quran.com/72/1-13", "page": "https://quran.com/page/572", "p1": 572}, {"n": 46, "sec": "الجن", "sur": "الجن", "rng": "الآيات 14 – 28", "pg": "573", "note": "ختام سورة الجن", "read": "https://quran.com/72/14-28", "page": "https://quran.com/page/573", "p1": 573}, {"n": 47, "sec": "جزء عم", "sur": "النبأ", "rng": "الآيات 1 – 40", "pg": "582 – 583", "note": "سورة كاملة", "read": "https://quran.com/78/1-40", "page": "https://quran.com/page/582", "p1": 582}, {"n": 48, "sec": "جزء عم", "sur": "النازعات", "rng": "الآيات 1 – 46", "pg": "583 – 584", "note": "سورة كاملة", "read": "https://quran.com/79/1-46", "page": "https://quran.com/page/583", "p1": 583}, {"n": 49, "sec": "جزء عم", "sur": "عبس", "rng": "الآيات 1 – 42", "pg": "585", "note": "سورة كاملة", "read": "https://quran.com/80/1-42", "page": "https://quran.com/page/585", "p1": 585}, {"n": 50, "sec": "جزء عم", "sur": "التكوير", "rng": "الآيات 1 – 29", "pg": "586", "note": "سورة كاملة", "read": "https://quran.com/81/1-29", "page": "https://quran.com/page/586", "p1": 586}, {"n": 51, "sec": "جزء عم", "sur": "الانفطار", "rng": "الآيات 1 – 19", "pg": "587", "note": "سورة كاملة", "read": "https://quran.com/82/1-19", "page": "https://quran.com/page/587", "p1": 587}, {"n": 52, "sec": "جزء عم", "sur": "المطففين", "rng": "الآيات 1 – 36", "pg": "587 – 589", "note": "سورة كاملة", "read": "https://quran.com/83/1-36", "page": "https://quran.com/page/587", "p1": 587}, {"n": 53, "sec": "جزء عم", "sur": "الانشقاق", "rng": "الآيات 1 – 25", "pg": "589", "note": "سورة كاملة", "read": "https://quran.com/84/1-25", "page": "https://quran.com/page/589", "p1": 589}, {"n": 54, "sec": "جزء عم", "sur": "البروج", "rng": "الآيات 1 – 22", "pg": "590", "note": "سورة كاملة", "read": "https://quran.com/85/1-22", "page": "https://quran.com/page/590", "p1": 590}, {"n": 55, "sec": "جزء عم", "sur": "الطارق", "rng": "الآيات 1 – 17", "pg": "591", "note": "سورة كاملة", "read": "https://quran.com/86/1-17", "page": "https://quran.com/page/591", "p1": 591}, {"n": 56, "sec": "جزء عم", "sur": "الأعلى", "rng": "الآيات 1 – 19", "pg": "591 – 592", "note": "سورة كاملة", "read": "https://quran.com/87/1-19", "page": "https://quran.com/page/591", "p1": 591}, {"n": 57, "sec": "جزء عم", "sur": "الغاشية", "rng": "الآيات 1 – 26", "pg": "592", "note": "سورة كاملة", "read": "https://quran.com/88/1-26", "page": "https://quran.com/page/592", "p1": 592}, {"n": 58, "sec": "جزء عم", "sur": "الفجر", "rng": "الآيات 1 – 30", "pg": "593 – 594", "note": "سورة كاملة", "read": "https://quran.com/89/1-30", "page": "https://quran.com/page/593", "p1": 593}, {"n": 59, "sec": "جزء عم", "sur": "البلد", "rng": "الآيات 1 – 20", "pg": "594", "note": "سورة كاملة", "read": "https://quran.com/90/1-20", "page": "https://quran.com/page/594", "p1": 594}, {"n": 60, "sec": "جزء عم", "sur": "الشمس + الليل", "rng": "من الشمس 1 إلى الليل 21", "pg": "595 – 596", "note": "سورتين", "read": "https://quran.com/page/595", "page": "https://quran.com/page/595", "p1": 595}, {"n": 61, "sec": "جزء عم", "sur": "الضحى + الشرح", "rng": "من الضحى 1 إلى الشرح 8", "pg": "596", "note": "سورتين", "read": "https://quran.com/page/596", "page": "https://quran.com/page/596", "p1": 596}, {"n": 62, "sec": "جزء عم", "sur": "التين + العلق", "rng": "من التين 1 إلى العلق 19", "pg": "597", "note": "سورتين", "read": "https://quran.com/page/597", "page": "https://quran.com/page/597", "p1": 597}, {"n": 63, "sec": "جزء عم", "sur": "القدر + البينة", "rng": "من القدر 1 إلى البينة 8", "pg": "598 – 599", "note": "سورتين", "read": "https://quran.com/page/598", "page": "https://quran.com/page/598", "p1": 598}, {"n": 64, "sec": "جزء عم", "sur": "الزلزلة + العاديات + القارعة", "rng": "من الزلزلة 1 إلى القارعة 11", "pg": "599 – 600", "note": "3 سور", "read": "https://quran.com/page/599", "page": "https://quran.com/page/599", "p1": 599}, {"n": 65, "sec": "جزء عم", "sur": "التكاثر ← الفيل", "rng": "من التكاثر 1 إلى الفيل 5", "pg": "600 – 601", "note": "التكاثر، العصر، الهمزة، الفيل", "read": "https://quran.com/page/600", "page": "https://quran.com/page/600", "p1": 600}, {"n": 66, "sec": "جزء عم", "sur": "قريش ← المسد", "rng": "من قريش 1 إلى المسد 5", "pg": "602 – 603", "note": "قريش، الماعون، الكوثر، الكافرون، النصر، المسد", "read": "https://quran.com/page/602", "page": "https://quran.com/page/602", "p1": 602}, {"n": 67, "sec": "جزء عم", "sur": "الإخلاص + المعوذتين", "rng": "من الإخلاص 1 إلى الناس 6", "pg": "604", "note": "ختم الجزء", "read": "https://quran.com/page/604", "page": "https://quran.com/page/604", "p1": 604}];
+const DAYS = [{"n": 1, "sec": "البقرة", "sur": "البقرة", "rng": "الآيات 1 – 5", "pg": "2", "note": "بداية سورة البقرة", "read": "https://quran.com/2/1-5", "page": "https://quran.com/page/2", "p1": 2}, {"n": 2, "sec": "البقرة", "sur": "البقرة", "rng": "الآيات 6 – 16", "pg": "3", "note": "الصفحة الثانية من البقرة", "read": "https://quran.com/2/6-16", "page": "https://quran.com/page/3", "p1": 3}, {"n": 3, "sec": "البقرة", "sur": "البقرة", "rng": "الآيات 67 – 74", "pg": "11 – 12", "note": "قصة سيدنا موسى والبقرة", "read": "https://quran.com/2/67-74", "page": "https://quran.com/page/11", "p1": 11}, {"n": 4, "sec": "البقرة", "sur": "البقرة", "rng": "الآيات 255 – 257", "pg": "42 – 43", "note": "آية الكرسي والآيتين بعدها", "read": "https://quran.com/2/255-257", "page": "https://quran.com/page/42", "p1": 42}, {"n": 5, "sec": "البقرة", "sur": "البقرة", "rng": "الآيات 284 – 286", "pg": "49", "note": "خواتيم البقرة (آمن الرسول)", "read": "https://quran.com/2/284-286", "page": "https://quran.com/page/49", "p1": 49}, {"n": 6, "sec": "آل عمران", "sur": "آل عمران", "rng": "الآيات 1 – 9", "pg": "50", "note": "بداية آل عمران", "read": "https://quran.com/3/1-9", "page": "https://quran.com/page/50", "p1": 50}, {"n": 7, "sec": "آل عمران", "sur": "آل عمران", "rng": "الآيات 190 – 200", "pg": "75 – 76", "note": "إن في خلق السماوات والأرض… لختام السورة", "read": "https://quran.com/3/190-200", "page": "https://quran.com/page/75", "p1": 75}, {"n": 8, "sec": "النساء", "sur": "النساء", "rng": "الآيات 1 – 6", "pg": "77", "note": "بداية النساء (اتقوا ربكم الذي خلقكم من نفس واحدة)", "read": "https://quran.com/4/1-6", "page": "https://quran.com/page/77", "p1": 77}, {"n": 9, "sec": "النساء", "sur": "النساء", "rng": "الآيات 58 – 59", "pg": "87", "note": "إن الله يأمركم أن تؤدوا الأمانات إلى أهلها", "read": "https://quran.com/4/58-59", "page": "https://quran.com/page/87", "p1": 87}, {"n": 10, "sec": "اختبار", "sur": "الاختبار الأول", "rng": "من البقرة 1 إلى النساء 59", "pg": "", "note": "سمّع أيام الحفظ من يوم 1 ليوم 9 (أول 10 أيام)", "test": true}, {"n": 11, "sec": "النساء", "sur": "النساء", "rng": "الآيات 135 – 136", "pg": "100", "note": "كونوا قوامين بالقسط", "read": "https://quran.com/4/135-136", "page": "https://quran.com/page/100", "p1": 100}, {"n": 12, "sec": "يوسف", "sur": "يوسف", "rng": "الآيات 1 – 6", "pg": "235 – 236", "note": "بداية يوسف ورؤياه", "read": "https://quran.com/12/1-6", "page": "https://quran.com/page/235", "p1": 235}, {"n": 13, "sec": "يوسف", "sur": "يوسف", "rng": "الآيات 23 – 29", "pg": "238", "note": "يوسف وامرأة العزيز", "read": "https://quran.com/12/23-29", "page": "https://quran.com/page/238", "p1": 238}, {"n": 14, "sec": "يوسف", "sur": "يوسف", "rng": "الآيات 86 – 92", "pg": "245 – 246", "note": "إنما أشكو بثي وحزني إلى الله", "read": "https://quran.com/12/86-92", "page": "https://quran.com/page/245", "p1": 245}, {"n": 15, "sec": "يوسف", "sur": "يوسف", "rng": "الآيات 100 – 111", "pg": "247 – 248", "note": "تأويل الرؤيا وختام السورة", "read": "https://quran.com/12/100-111", "page": "https://quran.com/page/247", "p1": 247}, {"n": 16, "sec": "النحل", "sur": "النحل", "rng": "الآيات 125 – 128", "pg": "281", "note": "ختام النحل (ادع إلى سبيل ربك)", "read": "https://quran.com/16/125-128", "page": "https://quran.com/page/281", "p1": 281}, {"n": 17, "sec": "الإسراء", "sur": "الإسراء", "rng": "الآيات 1 – 27", "pg": "282 – 284", "note": "3 صفحات — بداية الإسراء ووقضى ربك", "read": "https://quran.com/17/1-27", "page": "https://quran.com/page/282", "p1": 282}, {"n": 18, "sec": "الإسراء", "sur": "الإسراء", "rng": "الآيات 28 – 58", "pg": "285 – 287", "note": "3 صفحات", "read": "https://quran.com/17/28-58", "page": "https://quran.com/page/285", "p1": 285}, {"n": 19, "sec": "الإسراء", "sur": "الإسراء", "rng": "الآيات 59 – 86", "pg": "288 – 290", "note": "3 صفحات", "read": "https://quran.com/17/59-86", "page": "https://quran.com/page/288", "p1": 288}, {"n": 20, "sec": "اختبار", "sur": "الاختبار الثاني", "rng": "من البقرة 1 إلى الإسراء 86", "pg": "", "note": "سمّع أيام الحفظ من يوم 1 ليوم 19 (أول 20 يوم)", "test": true}, {"n": 21, "sec": "الإسراء", "sur": "الإسراء", "rng": "الآيات 87 – 111", "pg": "291 – 293", "note": "3 صفحات — ختام السورة", "read": "https://quran.com/17/87-111", "page": "https://quran.com/page/291", "p1": 291}, {"n": 22, "sec": "الكهف", "sur": "الكهف", "rng": "الآيات 1 – 20", "pg": "293 – 295", "note": "3 صفحات — أصحاب الكهف", "read": "https://quran.com/18/1-20", "page": "https://quran.com/page/293", "p1": 293}, {"n": 23, "sec": "الكهف", "sur": "الكهف", "rng": "الآيات 21 – 45", "pg": "296 – 298", "note": "3 صفحات — صاحب الجنتين", "read": "https://quran.com/18/21-45", "page": "https://quran.com/page/296", "p1": 296}, {"n": 24, "sec": "الكهف", "sur": "الكهف", "rng": "الآيات 46 – 74", "pg": "299 – 301", "note": "3 صفحات — موسى والخضر", "read": "https://quran.com/18/46-74", "page": "https://quran.com/page/299", "p1": 299}, {"n": 25, "sec": "الكهف", "sur": "الكهف", "rng": "الآيات 75 – 110", "pg": "302 – 304", "note": "3 صفحات — ذو القرنين وختام السورة", "read": "https://quran.com/18/75-110", "page": "https://quran.com/page/302", "p1": 302}, {"n": 26, "sec": "مريم", "sur": "مريم", "rng": "الآيات 1 – 38", "pg": "305 – 307", "note": "3 صفحات — زكريا ومريم", "read": "https://quran.com/19/1-38", "page": "https://quran.com/page/305", "p1": 305}, {"n": 27, "sec": "مريم", "sur": "مريم", "rng": "الآيات 39 – 76", "pg": "308 – 310", "note": "3 صفحات", "read": "https://quran.com/19/39-76", "page": "https://quran.com/page/308", "p1": 308}, {"n": 28, "sec": "مريم", "sur": "مريم", "rng": "الآيات 77 – 98", "pg": "311 – 312", "note": "صفحتين — ختام السورة", "read": "https://quran.com/19/77-98", "page": "https://quran.com/page/311", "p1": 311}, {"n": 29, "sec": "طه", "sur": "طه", "rng": "الآيات 1 – 36", "pg": "312 – 313", "note": "بداية طه — موسى عند النار ورب اشرح لي صدري", "read": "https://quran.com/20/1-36", "page": "https://quran.com/page/312", "p1": 312}, {"n": 30, "sec": "اختبار", "sur": "الاختبار الثالث", "rng": "من النساء 135 إلى طه 36", "pg": "", "note": "سمّع أيام الحفظ من يوم 11 ليوم 29 (آخر 20 يوم)", "test": true}, {"n": 31, "sec": "طه", "sur": "طه", "rng": "الآيات 114 – 124", "pg": "320", "note": "وقل رب زدني علما", "read": "https://quran.com/20/114-124", "page": "https://quran.com/page/320", "p1": 320}, {"n": 32, "sec": "المؤمنون", "sur": "المؤمنون", "rng": "الآيات 1 – 11", "pg": "342", "note": "قد أفلح المؤمنون", "read": "https://quran.com/23/1-11", "page": "https://quran.com/page/342", "p1": 342}, {"n": 33, "sec": "لقمان", "sur": "لقمان", "rng": "الآيات 12 – 19", "pg": "412", "note": "وصايا لقمان لابنه", "read": "https://quran.com/31/12-19", "page": "https://quran.com/page/412", "p1": 412}, {"n": 34, "sec": "يس", "sur": "يس", "rng": "الآيات 1 – 40", "pg": "440 – 442", "note": "3 صفحات", "read": "https://quran.com/36/1-40", "page": "https://quran.com/page/440", "p1": 440}, {"n": 35, "sec": "يس", "sur": "يس", "rng": "الآيات 41 – 83", "pg": "443 – 445", "note": "3 صفحات — ختام السورة", "read": "https://quran.com/36/41-83", "page": "https://quran.com/page/443", "p1": 443}, {"n": 36, "sec": "الرحمن", "sur": "الرحمن", "rng": "الآيات 1 – 49", "pg": "531 – 532", "note": "صفحتين", "read": "https://quran.com/55/1-49", "page": "https://quran.com/page/531", "p1": 531}, {"n": 37, "sec": "الرحمن", "sur": "الرحمن", "rng": "الآيات 50 – 78", "pg": "533 – 534", "note": "صفحتين — ختام السورة", "read": "https://quran.com/55/50-78", "page": "https://quran.com/page/533", "p1": 533}, {"n": 38, "sec": "الواقعة", "sur": "الواقعة", "rng": "الآيات 1 – 50", "pg": "534 – 535", "note": "صفحتين", "read": "https://quran.com/56/1-50", "page": "https://quran.com/page/534", "p1": 534}, {"n": 39, "sec": "الواقعة", "sur": "الواقعة", "rng": "الآيات 51 – 96", "pg": "536 – 537", "note": "صفحتين — ختام السورة", "read": "https://quran.com/56/51-96", "page": "https://quran.com/page/536", "p1": 536}, {"n": 40, "sec": "اختبار", "sur": "الاختبار الرابع", "rng": "من الإسراء 87 إلى الواقعة 96", "pg": "", "note": "سمّع أيام الحفظ من يوم 21 ليوم 39 (آخر 20 يوم)", "test": true}, {"n": 41, "sec": "الحشر", "sur": "الحشر", "rng": "الآيات 21 – 24", "pg": "548", "note": "ختام الحشر (هو الله الذي لا إله إلا هو)", "read": "https://quran.com/59/21-24", "page": "https://quran.com/page/548", "p1": 548}, {"n": 42, "sec": "الملك", "sur": "الملك", "rng": "الآيات 1 – 12", "pg": "562", "note": "تبارك", "read": "https://quran.com/67/1-12", "page": "https://quran.com/page/562", "p1": 562}, {"n": 43, "sec": "الملك", "sur": "الملك", "rng": "الآيات 13 – 30", "pg": "563 – 564", "note": "ختام الملك", "read": "https://quran.com/67/13-30", "page": "https://quran.com/page/563", "p1": 563}, {"n": 44, "sec": "الجن", "sur": "الجن", "rng": "الآيات 1 – 28", "pg": "572 – 573", "note": "سورة الجن كاملة (صفحتين)", "read": "https://quran.com/72/1-28", "page": "https://quran.com/page/572", "p1": 572}, {"n": 45, "sec": "جزء عم", "sur": "النبأ", "rng": "الآيات 1 – 40", "pg": "582 – 583", "note": "سورة كاملة", "read": "https://quran.com/78/1-40", "page": "https://quran.com/page/582", "p1": 582}, {"n": 46, "sec": "جزء عم", "sur": "النازعات", "rng": "الآيات 1 – 46", "pg": "583 – 584", "note": "سورة كاملة", "read": "https://quran.com/79/1-46", "page": "https://quran.com/page/583", "p1": 583}, {"n": 47, "sec": "جزء عم", "sur": "عبس", "rng": "الآيات 1 – 42", "pg": "585", "note": "سورة كاملة", "read": "https://quran.com/80/1-42", "page": "https://quran.com/page/585", "p1": 585}, {"n": 48, "sec": "جزء عم", "sur": "التكوير + الانفطار", "rng": "من التكوير 1 إلى الانفطار 19", "pg": "586 – 587", "note": "سورتين", "read": "https://quran.com/page/586", "page": "https://quran.com/page/586", "p1": 586}, {"n": 49, "sec": "جزء عم", "sur": "المطففين", "rng": "الآيات 1 – 36", "pg": "587 – 589", "note": "سورة كاملة", "read": "https://quran.com/83/1-36", "page": "https://quran.com/page/587", "p1": 587}, {"n": 50, "sec": "اختبار", "sur": "الاختبار الخامس", "rng": "من طه 114 إلى المطففين 36", "pg": "", "note": "سمّع أيام الحفظ من يوم 31 ليوم 49 (آخر 20 يوم)", "test": true}, {"n": 51, "sec": "جزء عم", "sur": "الانشقاق", "rng": "الآيات 1 – 25", "pg": "589", "note": "سورة كاملة", "read": "https://quran.com/84/1-25", "page": "https://quran.com/page/589", "p1": 589}, {"n": 52, "sec": "جزء عم", "sur": "البروج", "rng": "الآيات 1 – 22", "pg": "590", "note": "سورة كاملة", "read": "https://quran.com/85/1-22", "page": "https://quran.com/page/590", "p1": 590}, {"n": 53, "sec": "جزء عم", "sur": "الطارق", "rng": "الآيات 1 – 17", "pg": "591", "note": "سورة كاملة", "read": "https://quran.com/86/1-17", "page": "https://quran.com/page/591", "p1": 591}, {"n": 54, "sec": "جزء عم", "sur": "الأعلى", "rng": "الآيات 1 – 19", "pg": "591 – 592", "note": "سورة كاملة", "read": "https://quran.com/87/1-19", "page": "https://quran.com/page/591", "p1": 591}, {"n": 55, "sec": "جزء عم", "sur": "الغاشية + الفجر", "rng": "من الغاشية 1 إلى الفجر 30", "pg": "592 – 594", "note": "سورتين (حوالي صفحتين)", "read": "https://quran.com/page/592", "page": "https://quran.com/page/592", "p1": 592}, {"n": 56, "sec": "جزء عم", "sur": "البلد ← الشرح", "rng": "من البلد 1 إلى الشرح 8", "pg": "594 – 596", "note": "البلد، الشمس، الليل، الضحى، الشرح", "read": "https://quran.com/page/594", "page": "https://quran.com/page/594", "p1": 594}, {"n": 57, "sec": "جزء عم", "sur": "التين ← البينة", "rng": "من التين 1 إلى البينة 8", "pg": "597 – 599", "note": "التين، العلق، القدر، البينة", "read": "https://quran.com/page/597", "page": "https://quran.com/page/597", "p1": 597}, {"n": 58, "sec": "جزء عم", "sur": "الزلزلة ← الفيل", "rng": "من الزلزلة 1 إلى الفيل 5", "pg": "599 – 601", "note": "الزلزلة، العاديات، القارعة، التكاثر، العصر، الهمزة، الفيل", "read": "https://quran.com/page/599", "page": "https://quran.com/page/599", "p1": 599}, {"n": 59, "sec": "جزء عم", "sur": "قريش ← الناس", "rng": "من قريش 1 إلى الناس 6", "pg": "602 – 604", "note": "قريش، الماعون، الكوثر، الكافرون، النصر، المسد، الإخلاص، الفلق، الناس — ختم جزء عم", "read": "https://quran.com/page/602", "page": "https://quran.com/page/602", "p1": 602}, {"n": 60, "sec": "اختبار", "sur": "الاختبار السادس والأخير", "rng": "من الانشقاق 1 إلى الناس 6", "pg": "", "note": "اختبارين: (1) سمّع أيام الحفظ من يوم 51 ليوم 59 (آخر 10 أيام).", "test": true, "items": [{"t": "البقرة 255 · آية الكرسي", "u": "https://quran.com/2/255"}, {"t": "البقرة 285–286 · آمن الرسول", "u": "https://quran.com/2/285-286"}, {"t": "آل عمران 190–191 · إن في خلق السماوات والأرض", "u": "https://quran.com/3/190-191"}, {"t": "يوسف 1–4 · بداية يوسف", "u": "https://quran.com/12/1-4"}, {"t": "الإسراء 23–24 · وقضى ربك ألا تعبدوا إلا إياه", "u": "https://quran.com/17/23-24"}, {"t": "الكهف 1–5 · بداية الكهف", "u": "https://quran.com/18/1-5"}, {"t": "مريم 1–6 · بداية مريم", "u": "https://quran.com/19/1-6"}, {"t": "طه 25–28 · رب اشرح لي صدري", "u": "https://quran.com/20/25-28"}, {"t": "يس 1–12 · بداية يس", "u": "https://quran.com/36/1-12"}, {"t": "الرحمن 1–13 · بداية الرحمن", "u": "https://quran.com/55/1-13"}, {"t": "الملك 1–5 · بداية الملك", "u": "https://quran.com/67/1-5"}, {"t": "النبأ 1–16 · بداية النبأ", "u": "https://quran.com/78/1-16"}]}];
 const TOTAL = DAYS.length;
 const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 let done = new Set();
 let filter = "all";
 let col = null;            // db collection when available
-const LS = "hifz-done-v1";
+const LS = "hifz-done-v2-60";
 
 try { const v = JSON.parse(localStorage.getItem(LS) || "[]"); if (Array.isArray(v)) done = new Set(v); } catch (e) {}
 try { const f = localStorage.getItem("hifz-filter"); if (f) filter = f; } catch (e) {}
@@ -136,11 +168,29 @@ const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls)
 
 function card(d) {
   const isDone = done.has(d.n);
-  const c = el("article", "card" + (isDone ? " done" : ""));
+  const c = el("article", "card" + (d.test ? " test" : "") + (isDone ? " done" : ""));
   c.dataset.n = d.n;
   c.append(el("div", "num", ar(d.n)));
   const info = el("div", "info");
   info.append(el("div", "sur", d.sur));
+  if (d.test) {
+    info.append(el("div", "meta", "مراجعة " + d.rng.replace(/\d+/g, ar)));
+    info.append(el("div", "note", ar(d.note)));
+    if (d.items) {
+      info.append(el("div", "note", "(٢) اختبار شامل على مقاطع قصيرة من الخطة كلها:"));
+      const ul = el("ul", "final");
+      for (const it of d.items) { const li = el("li"); const a = el("a", null, ar(it.t)); a.href = it.u; a.target = "_blank"; a.rel = "noopener"; li.append(a); ul.append(li); }
+      info.append(ul);
+    }
+    c.append(info);
+    const tt = el("button", "tick", "✓");
+    tt.type = "button"; tt.id = "tick-" + d.n;
+    tt.setAttribute("aria-pressed", isDone ? "true" : "false");
+    tt.setAttribute("aria-label", "عدّيت الاختبار " + d.n);
+    tt.addEventListener("click", () => toggle(d.n));
+    c.append(tt);
+    return c;
+  }
   info.append(el("div", "meta", ar(d.rng) + " · ص " + ar(d.pg)));
   info.append(el("div", "note", d.note));
   const links = el("div", "links");
@@ -164,7 +214,8 @@ function render() {
     const isDone = done.has(d.n);
     if (filter === "done" && !isDone) continue;
     if (filter === "todo" && isDone) continue;
-    if (d.sec !== lastSec) { listEl.append(el("h2", "sec-h", d.sec === "جزء عم" ? "جزء عمّ" : "سورة " + d.sec)); lastSec = d.sec; }
+    if (d.sec !== lastSec && !d.test) { listEl.append(el("h2", "sec-h", d.sec === "جزء عم" ? "جزء عمّ" : "سورة " + d.sec)); }
+    if (!d.test) lastSec = d.sec; else lastSec = null;
     listEl.append(card(d)); shown++;
   }
   if (!shown) listEl.append(el("p", "empty", filter === "done" ? "لسه ما علّمتش على أي يوم. لما تخلّص يوم دوس على ✓ جنبه." : "ما شاء الله، خلّصت كل الأيام."));
@@ -175,21 +226,45 @@ function render() {
   const nx = DAYS.find(d => !done.has(d.n)), box = document.getElementById("next");
   box.textContent = "";
   if (nx) {
-    box.append(el("span", null, "اليوم الجاي: " + ar(nx.n) + " — " + nx.sur + " (" + ar(nx.rng) + ")"));
-    const a = el("a", null, "ابدأ ←"); a.href = nx.read; a.target = "_blank"; a.rel = "noopener";
-    box.append(a); box.hidden = false;
+    box.append(el("span", null, "اليوم الجاي: " + ar(nx.n) + " — " + nx.sur + (nx.test ? " (سمّع كل اللي فات)" : " (" + ar(nx.rng) + ")")));
+    if (!nx.test) { const a = el("a", null, "ابدأ ←"); a.href = nx.read; a.target = "_blank"; a.rel = "noopener"; box.append(a); }
+    box.hidden = false;
   } else box.hidden = true;
   document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter ? "true" : "false"));
+}
+
+const CHEERS = [
+  "ما شاء الله! يوم كمان في رصيدك 🌿",
+  "بارك الله فيك، كمّل وإنت قدّها 💪",
+  "خطوة جديدة في طريق حفظ كتاب الله ✨",
+  "أحسنت! ﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ﴾",
+  "ربنا يثبّته في قلبك 🤍",
+  "عاش! متنساش تراجع اللي حفظته امبارح",
+  "اللهم بارك. شوية شوية والحصيلة بتكبر 🌱",
+  "جزاك الله خيرًا، استمر على كده"
+];
+let toastTimer = null;
+function cheer(n) {
+  const d = DAYS.find(x => x.n === n), cnt = done.size;
+  let msg = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+  if (d && d.test) msg = "عدّيت " + d.sur + "! ربنا يثبّت حفظك 🏅";
+  if (cnt === Math.ceil(TOTAL / 2)) msg = "نص الخطة خلص! ما شاء الله عليك، كمّل 🌟";
+  if (cnt === TOTAL) msg = "مبروك! خلّصت الخطة كلها 🎉 ربنا يجعله في ميزان حسناتك";
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.hidden = false;
+  t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
 }
 
 async function toggle(n) {
   const now = !done.has(n);
   if (now) done.add(n); else done.delete(n);
   saveLocal(); render();
+  if (now) cheer(n);
   if (window.gtag) gtag("event", now ? "day_done" : "day_undone", { day: n });
   if (col) {
     try {
-      const ref = col.doc("d" + n);
+      const ref = col.doc("p60-d" + n);
       if (now) await ref.set({ day: n, done: true, at: new Date().toISOString() }); else await ref.delete();
     } catch (e) { setStatus("ما اتحفظش على حسابك دلوقتي، بس محفوظ على الجهاز ده"); }
   }
@@ -202,6 +277,18 @@ document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click"
 
 const setStatus = t => { document.getElementById("status").textContent = t; };
 render();
+
+(() => {
+  const opts = [[WHATSAPP_URL, "واتساب", "#1f9d55"], [TELEGRAM_URL, "تليجرام", "#2481cc"],
+                [FACEBOOK_URL, "فيسبوك", "#1877f2"], [EMAIL_URL, "الإيميل", "#8a5a00"]];
+  const box = document.getElementById("follow-btns"); let any = false;
+  for (const [u, label, color] of opts) {
+    if (!u || !/^https:\/\//.test(u)) continue;
+    const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "اشترك على " + label; a.style.background = color; box.appendChild(a); any = true;
+  }
+  document.getElementById("follow").hidden = !any;
+})();
 
 if (ADSENSE_CLIENT) document.querySelectorAll(".ad").forEach(box => {
   box.hidden = false;
@@ -225,11 +312,11 @@ if (ADSENSE_CLIENT) document.querySelectorAll(".ad").forEach(box => {
     col.onSnapshot(async snap => {
       if (snap.metadata.fromCache) return;
       clearTimeout(timer);
-      const remote = new Set(snap.docs.filter(s => s.exists && s.data()?.done).map(s => s.data().day));
+      const remote = new Set(snap.docs.filter(s => s.exists && s.data()?.done).filter(s => s.id.startsWith("p60-")).map(s => s.data().day));
       if (!merged) {
         merged = true;
         // push any days ticked on this device before the account was reachable
-        for (const n of done) if (!remote.has(n)) { try { await col.doc("d" + n).set({ day: n, done: true, at: new Date().toISOString() }); remote.add(n); } catch (e) {} }
+        for (const n of done) if (!remote.has(n)) { try { await col.doc("p60-d" + n).set({ day: n, done: true, at: new Date().toISOString() }); remote.add(n); } catch (e) {} }
       }
       done = remote; saveLocal(); render();
       setStatus("التقدم محفوظ على حسابك ويظهر على أي جهاز");
