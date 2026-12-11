@@ -1,0 +1,2 @@
+# بعد قبولك في AdSense امسح السطر ده وحط السطر اللي جوجل هيديهولك، شكله كده:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
